@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accompagnement Numérique & Création Web | Michel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --primary-light: #2a8fae;
+            --primary-dark: #0d3d4f;
+            --accent: #e8b923;
+            --accent-light: #f5d76e;
+            --bg: #f8fafb;
+            --bg-dark: #0f1c23;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232,185,35,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            color: var(--accent-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--accent);
+            opacity: 0.3;
+            border-radius: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: rgba(255,255,255,0.85);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 14px rgba(232,185,35,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(232,185,35,0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== NAV ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav.scrolled .nav-logo,
+        .nav.scrolled .nav-links a {
+            color: var(--text);
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--primary-dark) !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(26,95,122,0.1);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ===== PROCESS ===== */
+        .process-section {
+            background: var(--bg-dark);
+            color: var(--white);
+        }
+
+        .process-section .section-title {
+            color: var(--white);
+        }
+
+        .process-section .section-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 3rem;
+            right: -1rem;
+            width: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 30px rgba(232,185,35,0.3);
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== TARIFS ===== */
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            background: var(--border);
+            padding: 0.5rem;
+            border-radius: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-tab {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .pricing-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            display: none;
+        }
+
+        .pricing-grid.active {
+            display: grid;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 2px solid var(--border);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(232,185,35,0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--primary-dark);
+            padding: 0.4rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card .subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price .amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .price .currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .price .period {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .price .note {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-left: 0.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features .check {
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .pricing-card.popular .pricing-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .pricing-card.popular .pricing-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(232,185,35,0.4);
+        }
+
+        .pricing-info {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(26,95,122,0.05);
+            border-radius: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .pricing-info strong {
+            color: var(--primary);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(232,185,35,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-section .section-title {
+            color: var(--white);
+        }
+
+        .contact-section .section-desc {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2.5rem;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn.telegram {
+            background: linear-gradient(135deg, #0088cc, #00a8e6);
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(0,136,204,0.4);
+        }
+
+        .contact-btn.telegram:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,136,204,0.5);
+        }
+
+        .contact-btn.phone {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-btn.phone:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .contact-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer .siret {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-btn {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">
+            <span>🖥️</span> Michel Pro
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Méthode</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Accompagnement numérique sur le terrain
+            </div>
+            <h1>Apprenez le numérique,<br><span>devenez autonome</span></h1>
+            <p class="hero-subtitle">
+                Accompagnement personnalisé pour maîtriser votre ordinateur, votre smartphone et créer votre propre site web avec VS Code & GitHub. De zéro à autonome, à votre rythme.
+            </p>
+            <div class="hero-cta">
+                <a href="#tarifs" class="btn btn-primary">Voir les tarifs</a>
+                <a href="#contact" class="btn btn-secondary">Me contacter sur Telegram</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Mes services</span>
+                <h2 class="section-title">Trois piliers pour votre autonomie numérique</h2>
+                <p class="section-desc">Que vous soyez débutant complet ou entrepreneur, je vous accompagne pas à pas avec patience et pédagogie.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">💻</div>
+                    <h3>Initiation à l'ordinateur</h3>
+                    <p>Apprenez les bases de l'informatique : navigation, fichiers, emails, traitement de texte. Sortez le maximum de votre ordinateur au quotidien.</p>
+                    <ul class="service-features">
+                        <li>Navigation internet et sécurité</li>
+                        <li>Gestion des fichiers et dossiers</li>
+                        <li>Emails et bureautique</li>
+                        <li>Démarches administratives en ligne</li>
+                    </ul>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">📱</div>
+                    <h3>Maîtrisez votre smartphone</h3>
+                    <p>Utilisez votre téléphone comme un pro : applications essentielles, photos, messagerie, paiement en ligne et productivité mobile.</p>
+                    <ul class="service-features">
+                        <li>Applications du quotidien</li>
+                        <li>Photos et stockage cloud</li>
+                        <li>Messagerie et réseaux sociaux</li>
+                        <li>Paiement et démarches mobiles</li>
+                    </ul>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🌐</div>
+                    <h3>Créez votre site web</h3>
+                    <p>Apprenez à coder et déployer votre propre site vitrine avec VS Code et GitHub. Devenez autonome pour gérer votre présence en ligne.</p>
+                    <ul class="service-features">
+                        <li>HTML, CSS et bases du code</li>
+                        <li>Utilisation de VS Code</li>
+                        <li>Hébergement avec GitHub Pages</li>
+                        <li>Publication et mise à jour</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process-section" id="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" style="background: rgba(232,185,35,0.2); color: var(--accent);">Méthode</span>
+                <h2 class="section-title">Un accompagnement en 4 étapes</h2>
+                <p class="section-desc" style="color: rgba(255,255,255,0.7);">Chaque parcours est adapté à votre niveau et à vos objectifs. Pas de jargon, juste du concret.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <h3>Diagnostic</h3>
+                    <p>On fait le point sur vos besoins, votre niveau actuel et vos objectifs. Je m'adapte à votre rythme.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">2</div>
+                    <h3>Apprentissage</h3>
+                    <p>Sessions pratiques et interactives. Vous apprenez en faisant, avec des exercices concrets du quotidien.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">3</div>
+                    <h3>Autonomie</h3>
+                    <p>Vous réalisez vos propres actions sous ma supervision. Je suis là pour débloquer les situations complexes.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">4</div>
+                    <h3>Suivi</h3>
+                    <p>Un accompagnement post-formation pour consolider vos acquis et répondre à vos nouvelles questions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Tarifs</span>
+                <h2 class="section-title">Des tarifs adaptés à chaque profil</h2>
+                <p class="section-desc">Prestations en micro-entreprise — TVA non applicable (art. 293 B du CGI). Tarifs indicatifs, devis personnalisé sur demande.</p>
+            </div>
+
+            <div class="pricing-tabs reveal">
+                <button class="pricing-tab active" onclick="switchTab('particuliers')">Particuliers</button>
+                <button class="pricing-tab" onclick="switchTab('mairies')">Mairies</button>
+                <button class="pricing-tab" onclick="switchTab('associations')">Associations</button>
+            </div>
+
+            <!-- Particuliers -->
+            <div class="pricing-grid active" id="tab-particuliers">
+                <div class="pricing-card reveal">
+                    <h3>Séance découverte</h3>
+                    <p class="subtitle">1h30 — Idéal pour tester</p>
+                    <div class="price">
+                        <span class="amount">35</span>
+                        <span class="currency">€</span>
+                        <span class="period">/ séance</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Diagnostic de vos besoins</li>
+                        <li><span class="check">✓</span> Premiers pas guidés</li>
+                        <li><span class="check">✓</span> Fiche récapitulative</li>
+                        <li><span class="check">✓</span> Support par email 7 jours</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Réserver</a>
+                </div>
+
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">Le plus choisi</div>
+                    <h3>Pack Autonomie</h3>
+                    <p class="subtitle">5 séances de 1h30 — Le meilleur rapport qualité/prix</p>
+                    <div class="price">
+                        <span class="amount">150</span>
+                        <span class="currency">€</span>
+                        <span class="period">le pack</span>
+                        <span class="note">(30€/séance)</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 5 séances de 1h30 sur mesure</li>
+                        <li><span class="check">✓</span> Supports pédagogiques personnalisés</li>
+                        <li><span class="check">✓</span> Accompagnement entre séances</li>
+                        <li><span class="check">✓</span> Fiches mémo à emporter</li>
+                        <li><span class="check">✓</span> Suivi téléphonique 1 mois</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Choisir ce pack</a>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <h3>Site Web Perso</h3>
+                    <p class="subtitle">Apprenez à créer votre propre site</p>
+                    <div class="price">
+                        <span class="amount">200</span>
+                        <span class="currency">€</span>
+                        <span class="period">le pack</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 4 séances de 2h</li>
+                        <li><span class="check">✓</span> HTML, CSS avec VS Code</li>
+                        <li><span class="check">✓</span> Hébergement GitHub Pages</li>
+                        <li><span class="check">✓</span> Votre site en ligne</li>
+                        <li><span class="check">✓</span> Guide de mise à jour</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Je veux mon site</a>
+                </div>
+            </div>
+
+            <!-- Mairies -->
+            <div class="pricing-grid" id="tab-mairies">
+                <div class="pricing-card reveal">
+                    <h3>Atelier Collectif</h3>
+                    <p class="subtitle">Groupe de 6 à 12 personnes</p>
+                    <div class="price">
+                        <span class="amount">180</span>
+                        <span class="currency">€</span>
+                        <span class="period">/ demi-journée</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 3h d'atelier sur mesure</li>
+                        <li><span class="check">✓</span> Supports pédagogiques fournis</li>
+                        <li><span class="check">✓</span> Matériel mobile (PC + projecteur)</li>
+                        <li><span class="check">✓</span> Fiches récapitulatives</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Demander un devis</a>
+                </div>
+
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">Recommandé</div>
+                    <h3>Cycle Complet</h3>
+                    <p class="subtitle">4 ateliers thématiques sur 1 mois</p>
+                    <div class="price">
+                        <span class="amount">600</span>
+                        <span class="currency">€</span>
+                        <span class="period">le cycle</span>
+                        <span class="note">(150€/atelier)</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 4 demi-journées de formation</li>
+                        <li><span class="check">✓</span> Thèmes au choix (bureautique, internet, sécurité...)</li>
+                        <li><span class="check">✓</span> Supports personnalisés</li>
+                        <li><span class="check">✓</span> Bilan individuel de progression</li>
+                        <li><span class="check">✓</span> Accompagnement entre sessions</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Demander un devis</a>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <h3>Accompagnement Seniors</h3>
+                    <p class="subtitle">Programme dédié aux seniors</p>
+                    <div class="price">
+                        <span class="amount">250</span>
+                        <span class="currency">€</span>
+                        <span class="period">/ session de 3h</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Rythme adapté et patient</li>
+                        <li><span class="check">✓</span> Grandes polices et supports lisibles</li>
+                        <li><span class="check">✓</span> Focus sur les démarches du quotidien</li>
+                        <li><span class="check">✓</span> Fiches mémo grand format</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Demander un devis</a>
+                </div>
+            </div>
+
+            <!-- Associations -->
+            <div class="pricing-grid" id="tab-associations">
+                <div class="pricing-card reveal">
+                    <h3>Atelier Bénévoles</h3>
+                    <p class="subtitle">Formation des bénévoles aux outils numériques</p>
+                    <div class="price">
+                        <span class="amount">120</span>
+                        <span class="currency">€</span>
+                        <span class="period">/ demi-journée</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 3h de formation pratique</li>
+                        <li><span class="check">✓</span> Gestion associative (emails, Drive...)</li>
+                        <li><span class="check">✓</span> Communication en ligne</li>
+                        <li><span class="check">✓</span> Supports adaptés</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Demander un devis</a>
+                </div>
+
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">Populaire</div>
+                    <h3>Site Web Associatif</h3>
+                    <p class="subtitle">Création + formation à la gestion</p>
+                    <div class="price">
+                        <span class="amount">400</span>
+                        <span class="currency">€</span>
+                        <span class="period">le forfait</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Site vitrine 3-5 pages</li>
+                        <li><span class="check">✓</span> Code propre avec VS Code</li>
+                        <li><span class="check">✓</span> Hébergement GitHub Pages</li>
+                        <li><span class="check">✓</span> 2h de formation à la mise à jour</li>
+                        <li><span class="check">✓</span> Guide PDF de maintenance</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Demander un devis</a>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <h3>Accompagnement Sur Mesure</h3>
+                    <p class="subtitle">Prestation personnalisée selon vos besoins</p>
+                    <div class="price">
+                        <span class="amount">35</span>
+                        <span class="currency">€</span>
+                        <span class="period">/ heure</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Tarif préférentiel association</li>
+                        <li><span class="check">✓</span> Interventions ponctuelles ou régulières</li>
+                        <li><span class="check">✓</span> Facturation à l'heure ou forfait</li>
+                        <li><span class="check">✓</span> Devis gratuit et personnalisé</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">Demander un devis</a>
+                </div>
+            </div>
+
+            <div class="pricing-info reveal">
+                <p>💡 <strong>Bon à savoir :</strong> Les mairies et associations peuvent bénéficier de financements via le <strong>Conseiller Numérique France Services</strong> ou les <strong>contrats de ville</strong>. N'hésitez pas à me contacter pour étudier ensemble les possibilités de financement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" style="background: rgba(255,255,255,0.15); color: var(--accent-light);">Contact</span>
+                <h2 class="section-title">Prêt à devenir autonome ?</h2>
+                <p class="section-desc" style="color: rgba(255,255,255,0.8);">
+                    Contactez-moi directement sur Telegram ou par téléphone. Je réponds sous 24h et je me déplace sur le terrain selon vos besoins.
+                </p>
+            </div>
+
+            <div class="contact-buttons reveal">
+                <a href="https://t.me/+33753205355" target="_blank" class="contact-btn telegram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    Me contacter sur Telegram
+                </a>
+                <a href="tel:+33753205355" class="contact-btn phone">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    Appeler directement
+                </a>
+            </div>
+
+            <p class="contact-number reveal">+33 7 53 20 53 55</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Michel Pro — Accompagnement Numérique & Terrain</p>
+        <p class="siret">Micro-entreprise — SIRET en cours d'immatriculation</p>
+        <p class="siret">Interventions sur le terrain avec matériel mobile (ordinateur + projecteur)</p>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Update buttons
+            document.querySelectorAll('.pricing-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update grids
+            document.querySelectorAll('.pricing-grid').forEach(grid => {
+                grid.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // Scroll reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
